@@ -1,0 +1,70 @@
+﻿@model GYMSystem.DAL.Models.MemberShip
+
+@{
+    ViewData["Title"] = "Create Membership";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Create Membership</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Errors -->
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+
+                        <!-- Member -->
+                        <div class="mb-3">
+                            <label class="form-label">Member</label>
+                            <select name="MemberId" class="form-select" required>
+                                <option value="">-- Select Member --</option>
+                                @foreach (var member in ViewBag.Members)
+                                {
+                                    <option value="@member.Id">@member.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Plan -->
+                        <div class="mb-3">
+                            <label class="form-label">Plan</label>
+                            <select name="PlanId" class="form-select" required>
+                                <option value="">-- Select Plan --</option>
+                                @foreach (var plan in ViewBag.Plans)
+                                {
+                                    <option value="@plan.Id">@plan.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Create Membership
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-secondary w-100 mt-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
